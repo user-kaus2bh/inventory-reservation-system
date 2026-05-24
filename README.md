@@ -4,7 +4,7 @@ An enterprise-grade, full-stack inventory management and real-time checkout rese
 
 ---
 
-## 🚀 Key Features Built
+##  Key Features Built
 
 1. **Atomic SKU Mutexes (Concurrency Protection)**
    - Protects against simultaneous checkouts of rare items (e.g., the last remaining chair in the London Warehouse).
@@ -25,7 +25,7 @@ An enterprise-grade, full-stack inventory management and real-time checkout rese
 
 ---
 
-## 🛠️ How it Works Under Concurrency (The Core Engine)
+##  How it Works Under Concurrency (The Core Engine)
 
 In Node.js, single-threaded synchronous blocks execute atomically. However, asynchronous operations (like DB lookups, API gateway routing, or simulation delays) break atomicity, exposing the server to race conditions. 
 
@@ -56,7 +56,7 @@ When a reserve request arrives for a specific item-warehouse sku:
 
 ---
 
-## ⏱️ Reservation Expiry Policy
+##  Reservation Expiry Policy
 
 Reservations auto-expire in **10 minutes**. The platform recycles these using a hybrid approach:
 - **Active sweep worker**: On the Express backend, an active worker sweeps expired listings every 5 seconds via a node interval timer, recording warning events in the real-time execution log.
@@ -64,15 +64,15 @@ Reservations auto-expire in **10 minutes**. The platform recycles these using a 
 
 ---
 
-## 🔌 API Endpoints Built
+##  API Endpoints Built
 
-### 🌐 Product Catalog
+###  Product Catalog
 - **GET** `/api/products`
   - *Returns:* Detailed list of inventory products paired with detailed multi-warehouse stock allocations (`{ availableUnits, totalUnits, reservedUnits }`).
 - **GET** `/api/warehouses`
   - *Returns:* Registered distribution warehouses.
 
-### 💳 Reservations
+###  Reservations
 - **POST** `/api/reservations`
   - *Expects:* `{ productId: string, warehouseId: string, units: number }`
   - *Headers:* `Idempotency-Key` (Optional)
@@ -82,7 +82,7 @@ Reservations auto-expire in **10 minutes**. The platform recycles these using a 
 - **POST** `/api/reservations/:id/release`
   - *Behavior:* Cancels hold immediately, returning reserved units to the general pool.
 
-### ⚙️ Utilities & Testing
+###  Utilities & Testing
 - **GET** `/api/logs`
   - *Returns:* Live color-coded server logs of lock acquisitions, sweeps, and idempotency hits.
 - **POST** `/api/system/reset`
@@ -92,7 +92,7 @@ Reservations auto-expire in **10 minutes**. The platform recycles these using a 
 
 ---
 
-## 📂 Environmental & Dev Scripts
+##  Environmental & Dev Scripts
 Runs on Port 3000 out-of-the-box.
 - **Dev mode:** `npm run dev`
 - **Prod Build:** `npm run build`
