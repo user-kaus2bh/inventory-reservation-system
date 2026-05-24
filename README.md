@@ -3,6 +3,10 @@
 An enterprise-grade, full-stack inventory management and real-time checkout reservation system designed for multi-warehouse retail and D2C brands. This platform prevents shopping cart race conditions by providing **atomic, concurrency-safe reservation holds** during checkout, so customers only pay for stock they are guaranteed to receive.
 
 ---
+##  Live Demo
+https://inventory-reservation-system-one.vercel.app/
+
+---
 
 ##  Key Features Built
 
