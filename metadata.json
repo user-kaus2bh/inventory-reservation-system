@@ -1,0 +1,6 @@
+{
+  "name": "Inventory Reservation System",
+  "description": "A beginner practice project demonstrating warehouse checkout reservation holding timers, double-selling race triggers, and standard API idempotency keys.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
